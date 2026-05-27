@@ -8,7 +8,7 @@ Estrutura do repositório (espelhando o layout do projeto Flutter original, mas 
 docs/                   # Documentação e guias (ex.: SETUP.md)
 ionic-app/              # App Ionic principal (plugins, src, etc.)
 meu-app/                # Exemplo legado (opcional)
-kmp_module/             # Módulo Kotlin Multiplatform (commonMain + androidMain)
+meu-app/kmp_module/     # Módulo Kotlin Multiplatform (commonMain + androidMain + iosMain)
 android/                # Projeto Android que integra o módulo e o Capacitor
 ios/                    # (futuro) integração iOS / KMP iosMain
 ```
@@ -32,7 +32,7 @@ meu-app/
 │   ├── kmp-router.plugin.ts         # Interface TypeScript pública
 │   └── definitions.ts               # Tipos e interfaces
 ├── src/app/home/                    # Botão para abrir tela KMP
-├── kmp_module/                      # Módulo Kotlin Multiplatform
+├── meu-app/kmp_module/               # Módulo Kotlin Multiplatform
 │   ├── commonMain/                  # Lógica compartilhada (ViewModel, casos de uso)
 │   ├── androidMain/                 # Implementação Android (Compose)
 │   └── iosMain/                     # Implementação iOS (futuro)
@@ -184,7 +184,7 @@ class KMPRouterActivity : ComponentActivity() {
 
 ---
 
-## Módulo KMP (`kmp_module/commonMain`)
+## Módulo KMP (`meu-app/kmp_module/commonMain`)
 
 ### `KMPApp.kt` (androidMain)
 
@@ -254,7 +254,7 @@ class MainActivity : BridgeActivity() {
 
 ---
 
-## `kmp_module/build.gradle.kts` (resumo)
+## `meu-app/kmp_module/build.gradle.kts` (resumo)
 
 ```kotlin
 kotlin {
@@ -287,7 +287,7 @@ kotlin {
 {
   "scripts": {
     "cap:sync:android:kmp": "npm run build && npx cap sync android && cd android && ./gradlew assembleDebug",
-    "cap:sync:ios:kmp":     "npm run build && npx cap sync ios && cd ios/App && pod install",
+    "cap:sync:ios:kmp":     "npm run build && npx cap sync ios",
     "cap:sync:all:kmp":     "npm run cap:sync:android:kmp && npm run cap:sync:ios:kmp"
   }
 }
