@@ -12,7 +12,7 @@
     "lint": "ng lint",
     "cap:add:ios:kmp": "npx cap add ios",
     "cap:sync:android:kmp": "npm run build && npx cap sync android && cd android && ./gradlew assembleDebug",
-    "cap:sync:ios:kmp": "npm run build && npx cap sync ios",
+    "cap:sync:ios:kmp": "npm run build && npx cap sync ios && node ./scripts/sync-ios-kmp-plugin.mjs",
     "cap:sync:all:kmp": "npm run cap:sync:android:kmp && npm run cap:sync:ios:kmp"
   },
   "dependencies": {

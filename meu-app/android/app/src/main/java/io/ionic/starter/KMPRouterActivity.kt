@@ -46,4 +46,3 @@ fun KMPApp(route: String, params: String, onGoBack: (Any) -> Unit) {
         }
     }
 }
-

@@ -4,9 +4,9 @@ import android.app.Activity
 import android.content.Intent
 import com.getcapacitor.*
 import com.getcapacitor.annotation.CapacitorPlugin
-import org.json.JSONObject
 
 @CapacitorPlugin(name = "KMPRouter")
+@Suppress("DEPRECATION")
 class KMPRouterPlugin : Plugin() {
 
     private var pendingCall: PluginCall? = null
@@ -24,6 +24,7 @@ class KMPRouterPlugin : Plugin() {
         startActivityForResult(call, intent, REQUEST_CODE)
     }
 
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
     override fun handleOnActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.handleOnActivityResult(requestCode, resultCode, data)
         if (requestCode != REQUEST_CODE) return

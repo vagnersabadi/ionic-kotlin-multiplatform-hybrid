@@ -1,20 +1,31 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Navegação Ionic + KMP</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content [fullscreen]="true" class="home-page">
+  <div class="hero">
+    <p class="eyebrow">Demonstração do bridge</p>
+    <h1>Ionic abre KMP e recebe o retorno de volta</h1>
+    <p class="hero-copy">
+      Toque no botão para disparar a tela nativa/KMP. Na tela KMP, o botão de voltar encerra a navegação e devolve os dados para o app Ionic.
+    </p>
   </div>
+
+  <ion-card class="action-card">
+    <ion-card-content>
+      <ion-button expand="block" size="large" (click)="openKmpScreen()" [disabled]="isOpeningKmp">
+        <ion-spinner slot="start" *ngIf="isOpeningKmp"></ion-spinner>
+        Abrir tela KMP
+      </ion-button>
+
+      <div class="result-panel">
+        <ion-text color="medium">
+          <p>Estado da navegação</p>
+        </ion-text>
+        <pre>{{ navigationResult }}</pre>
+      </div>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

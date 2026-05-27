@@ -2,10 +2,16 @@ import Foundation
 import Capacitor
 import UIKit
 
-@objc(KMPRouter)
-public class KMPRouter: CAPPlugin {
+@objc(KMPRouterPlugin)
+public class KMPRouterPlugin: CAPPlugin, CAPBridgedPlugin {
 
-    @objc func navigateTo(_ call: CAPPluginCall) {
+    public let identifier = "KMPRouterPlugin"
+    public let jsName = "KMPRouter"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "navigateTo", returnType: CAPPluginReturnPromise)
+    ]
+
+    @objc public func navigateTo(_ call: CAPPluginCall) {
         let route = call.getString("route") ?? "/"
         let params = call.getObject("params") ?? [:]
 

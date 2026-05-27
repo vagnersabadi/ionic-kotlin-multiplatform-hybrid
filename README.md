@@ -21,6 +21,7 @@ ios/                    # (futuro) integração iOS / KMP iosMain
 - Módulo KMP integrado: `meu-app/kmp_module`
 - Fluxo implementado: Ionic → KMP → Ionic (Android; iOS via KMP future target)
 - Plugin custom: `KMPRouter` (TypeScript + Kotlin)
+- iOS usa `packageClassList` em `ios/App/App/capacitor.config.json`; o sync adiciona `KMPRouterPlugin` automaticamente via `scripts/sync-ios-kmp-plugin.mjs`.
 
 ---
 
@@ -54,6 +55,17 @@ meu-app/
 5. KMP chama o callback/EventBus: goBack(data)
 6. Activity finaliza e devolve o resultado via onActivityResult
 7. Plugin resolve a Promise no Ionic com data
+```
+
+### iOS: registro automático do plugin
+
+No app `meu-app`, o plugin iOS não precisa ser adicionado manualmente a cada sync. O fluxo `npm run cap:sync:ios:kmp` executa o build e depois roda `scripts/sync-ios-kmp-plugin.mjs`, que mantém `KMPRouterPlugin` em `ios/App/App/capacitor.config.json` dentro de `packageClassList`.
+
+Se você precisar rodar só a parte de sincronização, use:
+
+```bash
+cd meu-app
+npm run cap:sync:ios:kmp
 ```
 
 ---
